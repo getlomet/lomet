@@ -1,0 +1,7 @@
+lomet check is experimental. Some lines it flags may still be correct.
+   [1m?[0m      
+   |      [1mAGENTS.md[0m
+  /--\    [1m?  [0mline 3 expires in 3 days
+ ( -. )   [1m?  [0mline 6 expires in 1 day
+ (____)   
+          Tenu found 2 facts expiring soon.

@@ -1,0 +1,9 @@
+lomet check is experimental. Some lines it flags may still be correct.
+AGENTS.md
+!  line 3 is out of date: says Node 18, .nvmrc says 20
+!  line 4 is out of date: src/old-helpers.ts does not exist
+?  line 5 expires in 3 days
+?  line 8 expires in 1 day
+-  line 9 not checked: no go.mod
+
+Tenu spotted 2 stale facts and 2 expiring soon, and could not check 1.

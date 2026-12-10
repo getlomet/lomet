@@ -1,0 +1,11 @@
+lomet check is experimental. Some lines it flags may still be correct.
+[1mAGENTS.md[0m
+[1m!  [0mline 3 is out of date: says Node 18, .nvmrc says 20
+[1m!  [0mline 4 is out of date: `pnpm run lint` but there is no lint script in
+   package.json
+[1m!  [0mline 5 is out of date: src/old-helpers.ts does not exist
+[1m!  [0mline 6 is out of date: uses npm, the repo uses pnpm (pnpm-lock.yaml)
+[1m!  [0mline 7 is out of date: says Go 1.22, go.mod says 1.24
+[1m✓  [0m1 fact current
+
+Tenu spotted 5 stale facts.

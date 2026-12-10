@@ -1,0 +1,6 @@
+{"type":"synthetic","note":"SYNTHETIC transcript written by hand for tests. Not recorded from Claude Code."}
+{"type":"system","subtype":"init","session_id":"synthetic-1","mcp_servers":[{"name":"lomet","status":"connected"}],"tools":["Read","mcp__lomet__brain_recall"]}
+{"type":"assistant","message":{"id":"msg_s1_a","role":"assistant","content":[{"type":"text","text":"Let me check what I know about this project."},{"type":"tool_use","id":"toolu_s1_1","name":"mcp__lomet__brain_recall","input":{"query":"package manager"}}]},"session_id":"synthetic-1"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_s1_1","content":"SYNTHETIC card: this project uses pnpm."}]},"session_id":"synthetic-1"}
+{"type":"assistant","message":{"id":"msg_s1_b","role":"assistant","content":[{"type":"text","text":"This project uses pnpm."}]},"session_id":"synthetic-1"}
+{"type":"result","subtype":"success","is_error":false,"result":"This project uses pnpm.","session_id":"synthetic-1"}

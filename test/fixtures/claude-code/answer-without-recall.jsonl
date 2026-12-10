@@ -1,0 +1,4 @@
+{"type":"synthetic","note":"SYNTHETIC transcript written by hand for tests. Not recorded from Claude Code."}
+{"type":"system","subtype":"init","session_id":"synthetic-2","mcp_servers":[{"name":"lomet","status":"connected"}],"tools":["Read","mcp__lomet__brain_recall"]}
+{"type":"assistant","message":{"id":"msg_s2_a","role":"assistant","content":[{"type":"text","text":"Most projects like this use npm."}]},"session_id":"synthetic-2"}
+{"type":"result","subtype":"success","is_error":false,"result":"Most projects like this use npm.","session_id":"synthetic-2"}

@@ -1,0 +1,6 @@
+lomet check is experimental. Some lines it flags may still be correct.
+   [1m✓[0m      
+   |      [1m✓  [0m6 facts checked, all current
+  /--\    
+ ( ^^ )   Tenu found nothing stale. All facts still true.
+ (____)   

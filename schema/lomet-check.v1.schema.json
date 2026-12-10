@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lomet.dev/schema/check/v1.json",
+  "title": "lomet check --format json",
+  "description": "Output of `lomet check --format json`, schema version 1. See docs/json-output.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tool",
+    "today",
+    "root",
+    "truncated",
+    "summary",
+    "files",
+    "results"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "lomet" },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "today": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "root": { "const": "." },
+    "truncated": { "type": "boolean" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["facts", "wrong", "warn", "pass", "unchecked", "exitCode"],
+      "properties": {
+        "facts": { "$ref": "#/$defs/count" },
+        "wrong": { "$ref": "#/$defs/count" },
+        "warn": { "$ref": "#/$defs/count" },
+        "pass": { "$ref": "#/$defs/count" },
+        "unchecked": { "$ref": "#/$defs/count" },
+        "exitCode": { "enum": [0, 1] }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": { "$ref": "#/$defs/repoPath" },
+          "aliasOf": { "$ref": "#/$defs/repoPath" }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "file", "line", "message"],
+        "properties": {
+          "check": {
+            "enum": [
+              "node-version",
+              "go-version",
+              "package-manager",
+              "script",
+              "make-target",
+              "path",
+              "conflict",
+              "expiry",
+              "instruction-file"
+            ]
+          },
+          "status": { "enum": ["wrong", "warn", "pass", "unchecked"] },
+          "file": { "$ref": "#/$defs/repoPath" },
+          "line": { "$ref": "#/$defs/line" },
+          "message": { "type": "string", "minLength": 1 },
+          "reason": {
+            "enum": [
+              "no-node-source",
+              "node-source-alias",
+              "node-range-unsupported",
+              "node-source-invalid",
+              "node-sources-disagree",
+              "no-go-mod",
+              "go-mod-invalid",
+              "go-mod-no-version",
+              "no-package-json",
+              "package-json-invalid",
+              "no-package-manager-source",
+              "package-manager-unsupported",
+              "lockfiles-disagree",
+              "workspace-scoped-command",
+              "bin-command",
+              "no-makefile",
+              "makefile-invalid",
+              "makefile-dynamic",
+              "path-outside-root",
+              "path-unreadable",
+              "gitignored-path",
+              "optional-path",
+              "placeholder",
+              "branch-name",
+              "negation",
+              "template-file",
+              "annotation-malformed",
+              "file-unreadable",
+              "file-too-large",
+              "file-missing",
+              "file-outside-root"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source"],
+            "properties": {
+              "source": { "type": "string" },
+              "expected": { "type": "string" },
+              "actual": { "type": "string" }
+            }
+          },
+          "related": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "line"],
+              "properties": {
+                "file": { "$ref": "#/$defs/repoPath" },
+                "line": { "$ref": "#/$defs/line" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "line": { "type": "integer", "minimum": 1 },
+    "repoPath": {
+      "description": "POSIX path relative to the root.",
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

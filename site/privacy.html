@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0. The Lomet logo, wordmark, favicon and Tenu are all rights reserved, see NOTICE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Where your data lives: Lomet</title>
+<meta name="description" content="On your computer, in one folder: ~/.lomet. Here is who sees what.">
+<link rel="icon" href="assets/lomet-32-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/lomet-lockup-horizontal-ink.svg" alt="Lomet home" width="119" height="44"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="install.html">Install</a></li>
+    <li><a href="privacy.html" aria-current="page">Where your data lives</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="https://github.com/getlomet/lomet">GitHub</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<div class="hero short">
+  <h1>Where your data lives</h1>
+  <p class="lead">On your computer, in one folder: ~/.lomet. Here is who sees what.</p>
+  <p class="rule">"Project info stays in the project. Lessons carry over to your other work only when you approve them."</p>
+</div>
+
+<section aria-labelledby="who-sees">
+  <h2 id="who-sees" class="sr-only">Who sees what</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><td></td><th scope="col">You</th><th scope="col">AI in this project</th><th scope="col">AI in other projects</th><th scope="col">AI provider</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Me</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Only cards the AI uses</td></tr>
+      <tr><th scope="row">A project</th><td>Yes</td><td>Yes</td><td>No</td><td>Only cards the AI uses</td></tr>
+      <tr><th scope="row">A secret project</th><td>Yes</td><td>Yes</td><td>No, and no lessons leave it</td><td>Only cards the AI uses</td></tr>
+      <tr><th scope="row">Private words</th><td>Yes</td><td>Yes</td><td>Only if they reach Me</td><td>Only cards the AI uses</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="prose">
+    <p>When Lomet is not sure which project you are in, the AI sees Me only, and what it saves goes to Me, where the AI in every project can see it. That happens after you move or rename a project's folder; <code>lomet doctor</code> warns about a missing folder. To keep a secret project's cards in it, set <code>LOMET_PROJECT</code> to its name: outside its folder the AI then saves nothing. Claude Desktop does not tell Lomet which folder you have open, so it sees Me only.</p>
+    <p>Private words are words to keep in a project, like a client's name. A lesson for Me that has one, spelled the same as a whole word, is refused. Other spellings, the word joined to another word, look-alike letters and translations get past that check, so read each lesson in <code>lomet review</code>. A card saved in Me another way, for example with <code>lomet remember</code>, is not checked.</p>
+    <p>Making a project secret later: Lomet lists the Me lessons that came from it, then asks once for all of them. Type <code>r</code> to remove them from Me, <code>k</code> to keep them in Me, or <code>c</code> to cancel, then press Enter. Lessons still waiting for Me from that project are canceled if you answer <code>r</code> or <code>k</code>.</p>
+    <p>Check it yourself: <code>lomet privacy</code> shows what AI sees in each project and every card Lomet sent to an AI through its hooks and MCP tools. It does not list cards an AI reads in the markdown view or from <code>lomet</code> commands it runs, or cards you deleted for good.</p>
+    <p>Cards an AI adds, or that arrive from a pipe or script, are marked "added by AI". List them with <code>lomet list --added-by-ai</code>. There is no command that turns that mark into "you typed it"; <code>lomet edit</code> records that you edited the card, and <code>lomet show</code> still shows the original source.</p>
+  </div>
+</section>
+
+<section aria-labelledby="security">
+  <h2 id="security">Security</h2>
+  <p>Found a security problem? See <a href="https://github.com/getlomet/lomet/blob/main/SECURITY.md">SECURITY.md on GitHub</a>. The project separation has not had an outside review yet.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made by Win (<a href="https://x.com/iwincws">@iwincws</a>).</p>
+  <p><a href="https://github.com/getlomet/lomet">Code</a>: Apache-2.0. The Lomet name, logo and Tenu are not covered by that license.</p>
+  <p>This site has no cookies, no analytics and no trackers.</p>
+</footer>
+</div>
+</body>
+</html>

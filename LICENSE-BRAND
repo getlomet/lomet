@@ -1,0 +1,48 @@
+Lomet brand assets
+
+Copyright 2026 Chawin Sumitra. All rights reserved.
+
+The source code of Lomet is licensed under the Apache License, Version 2.0
+(see LICENSE). The following are not. They are all rights reserved and are
+not covered by the Apache License 2.0:
+
+- the Lomet name, logo, wordmark and favicon;
+- Tenu, the Lomet mascot: the character and every drawing of it, including
+  the terminal art;
+- the brand colors: the Tenu colors #5E6B3A, #F3ECDD, #55584A and
+  #161712, wherever they appear. The terminal status colors in
+  src/output/tokens.json are part of the code and are under the Apache
+  License 2.0.
+
+Where these assets are in this repository and its packages:
+
+- src/brand/: every file. Each carries the identifier
+  SPDX-License-Identifier: LicenseRef-Lomet-Brand instead of an Apache-2.0
+  header.
+- dist/cli.js: the code right after the LicenseRef-Lomet-Brand notice, up to
+  the next module.
+- docs/assets/lomet-lockup.svg, site/assets/lomet-lockup-horizontal-ink.svg
+  and site/assets/lomet-32-favicon.svg: every file. Each carries the
+  LicenseRef-Lomet-Brand identifier.
+- docs/samples/check-*-interactive.txt: the Tenu drawings in the recorded
+  output.
+- site/style.css: the brand color values.
+- test/unit/output/text.test.ts, test/unit/output/tokens.test.ts,
+  test/unit/cli/a11y.test.ts and test/e2e/brand.test.ts: the Tenu drawings
+  and color values the tests compare against.
+
+In the files under the last three items, everything else is under the
+Apache License 2.0. site/style.css and the test files say so in their
+header with SPDX-License-Identifier: Apache-2.0 AND LicenseRef-Lomet-Brand.
+The recorded samples are exact program output and carry no header; this
+file is their notice.
+test/e2e/brand.test.ts fails when Tenu art or a brand color appears in any
+other file.
+
+If you fork Lomet, remove or replace these assets in your fork, and do not
+use the Lomet name, logo or Tenu for it.
+
+You may use the name "Lomet" in plain text to refer to this project, for
+example to say that your work is based on it or works with it.
+
+For any other use, ask the copyright holder first.

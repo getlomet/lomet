@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0. The Lomet logo, wordmark, favicon and Tenu are all rights reserved, see NOTICE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Docs: Lomet</title>
+<meta name="description" content="Quickstart, commands, privacy and secret projects, and what to do when something does not work.">
+<link rel="icon" href="assets/lomet-32-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/lomet-lockup-horizontal-ink.svg" alt="Lomet home" width="119" height="44"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="install.html">Install</a></li>
+    <li><a href="privacy.html">Where your data lives</a></li>
+    <li><a href="docs.html" aria-current="page">Docs</a></li>
+    <li><a href="https://github.com/getlomet/lomet">GitHub</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<div class="hero short">
+  <h1>Docs</h1>
+  <nav aria-label="On this page"><ul class="toc">
+    <li><a href="#quickstart">Quickstart</a></li>
+    <li><a href="#talking">Talking to your AI</a></li>
+    <li><a href="#commands">Commands</a></li>
+    <li><a href="#privacy">Privacy and secret projects</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ul></nav>
+</div>
+
+<section aria-labelledby="quickstart" class="prose">
+  <h2 id="quickstart">Quickstart</h2>
+  <ol>
+    <li><b>Install.</b> Pick your AI tool on the <a href="install.html">install page</a>. You need Node.js 22.16 or newer.</li>
+    <li><b>Make a project.</b> Open a terminal in your work folder and run <code>lomet project</code>. It asks for a name, whether the project is secret, and its private words: words kept in the project. Lomet refuses a lesson for Me that has one spelled the same, as a whole word.</li>
+    <li><b>See what the AI sees.</b> Run <code>lomet now</code>. It shows the project, how many cards the AI sees from Me and from the project, and how many other projects it can't see.</li>
+    <li><b>Save your first card.</b> Work with your AI as usual and it saves short cards: a preference, a decision, a rule. To save one yourself: <code>lomet remember "Deliver edits as ProRes 422"</code>.</li>
+    <li><b>Approve what travels.</b> When the AI suggests a lesson for Me, run <code>lomet review</code>. Each lesson shows where it was learned and what was left out. Type <code>a</code> to approve, <code>e</code> to edit, <code>k</code> to keep it in the project only, <code>d</code> to discard, <code>s</code> to skip, <code>u</code> to undo the last one, then press Enter.</li>
+    <li><b>Undo.</b> Every change prints its own undo command. <code>lomet undo</code> undoes your newest change that can still be undone.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="talking" class="prose">
+  <h2 id="talking">Talking to your AI</h2>
+  <p>You don't need a special command, a <code>/</code> or an <code>@</code>. Lomet tells your AI to check your memory when what you said before may matter, and to save what you ask it to keep. Talk in your own words, in any language; capital letters don't matter.</p>
+  <p>Your AI decides when to check, so it may skip it. To be sure, name Lomet:</p>
+<pre><code>Use Lomet to remember that I deliver edits as ProRes 422.
+Use Lomet to recall what you know about me.
+Use Lomet to recall what we decided about the logo.
+Use Lomet to fix the card about my editor: I use Neovim now.
+Use Lomet to stop using the card about my old address.</code></pre>
+  <p>Cards your AI saves are marked as added by AI. A rule, a card that reads like an instruction, and anything the AI concluded on its own wait for your approval. <code>lomet ask --all</code> lists them. In tools other than Claude Code, Lomet cannot check your words, so saved cards are labeled unconfirmed. Deleting a card for good is only in the terminal: <code>lomet delete</code>.</p>
+</section>
+
+<section aria-labelledby="commands">
+  <h2 id="commands">Commands</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>lomet project</code></td><td>Make a project in this folder, or list your projects</td></tr>
+      <tr><td><code>lomet now</code></td><td>Show which project this is and what the AI sees here</td></tr>
+      <tr><td><code>lomet review</code></td><td>Review the lessons waiting for Me, one at a time</td></tr>
+      <tr><td><code>lomet privacy</code></td><td>Show what each project's AI sees and what was sent</td></tr>
+      <tr><td><code>lomet remember</code></td><td>Save a memory card</td></tr>
+      <tr><td><code>lomet list</code></td><td>List your cards</td></tr>
+      <tr><td><code>lomet show</code></td><td>Show one card with its source, dates and status</td></tr>
+      <tr><td><code>lomet edit</code></td><td>Change the text or kind of a card</td></tr>
+      <tr><td><code>lomet pause</code>, <code>lomet resume</code></td><td>Set a card aside so the AI stops using it, or put it back in use</td></tr>
+      <tr><td><code>lomet pin</code>, <code>lomet unpin</code></td><td>Pin a rule so Claude Code loads it at start, or unpin it</td></tr>
+      <tr><td><code>lomet approve</code>, <code>lomet reject</code></td><td>Approve a pending card so the AI can use it, or turn it down</td></tr>
+      <tr><td><code>lomet delete</code></td><td>Delete a card for good, in two steps</td></tr>
+      <tr><td><code>lomet undo</code></td><td>Undo a change</td></tr>
+      <tr><td><code>lomet view</code></td><td>Show your memory in the terminal</td></tr>
+      <tr><td><code>lomet where</code></td><td>Show where your memory is and which AI tools got each card</td></tr>
+      <tr><td><code>lomet doctor</code></td><td>Check that Lomet memory works on this machine</td></tr>
+      <tr><td><code>lomet install</code>, <code>lomet uninstall</code></td><td>Connect Lomet to an AI tool, or remove it</td></tr>
+      <tr><td><code>lomet mcp</code></td><td>Serve Lomet to an AI tool (the tool starts it)</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><code>lomet --help</code> lists every command, and <code>lomet &lt;command&gt; --help</code> gives its options and exit codes.</p>
+</section>
+
+<section aria-labelledby="privacy" class="prose">
+  <h2 id="privacy">Privacy and secret projects</h2>
+  <p>Your memory stays in one folder on your computer: <code>~/.lomet</code> (on Windows, <code>%USERPROFILE%\.lomet</code>). Lomet has no server and no account, and sends nothing anywhere by itself. When your AI uses a card, that card reaches the AI's provider in the usual way.</p>
+  <p>An AI working in a project sees Me and that project, never another project's cards. When Lomet is not sure which project you are in, the AI sees Me only, and what it saves goes to Me. That happens after you move or rename a project's folder; <code>lomet doctor</code> warns about a missing folder. To keep a secret project's cards in it, set <code>LOMET_PROJECT</code> to its name: outside its folder the AI then saves nothing.</p>
+  <p>A secret project keeps its cards in the project. They never go to Me, and AI in other projects can't see them. An AI that can run commands there can still copy words out with <code>lomet remember</code>; Lomet marks such a card as added by AI. To make an existing project secret: <code>lomet project secret "Wedding B"</code>.</p>
+  <p>An AI that has only Lomet's MCP tools has no tool to approve, pin or delete a card. In the terminal, these need you at the keyboard: making a project or making it secret, approving, pinning, and changing or deleting a card in Me. So does an undo that raises trust, such as one that makes a card current again. Approving, pinning and such an undo also ask you to type a short code Lomet shows below the card it is for. An AI that can run shell commands in a real terminal could still type that code with extra work, so the code makes it harder and visible, not impossible. Check <code>lomet rules</code>, and the markdown view's log, where such a change to a card in Me says "code typed".</p>
+  <p>The memory is not encrypted. An AI that can run commands as you can read any file you can read, including your memory. Keep <code>~/.lomet</code> out of synced folders such as iCloud Drive, OneDrive or Dropbox.</p>
+  <p>Who sees what, row by row: <a href="privacy.html">Where your data lives</a>.</p>
+</section>
+
+<section aria-labelledby="troubleshooting" class="prose">
+  <h2 id="troubleshooting">Troubleshooting</h2>
+  <p>Run <code>lomet doctor</code>. It checks Node.js, SQLite, the data folder and how each Claude Code hook ran, says what is wrong, and says what to run.</p>
+  <ul>
+    <li><b>An AI tool can't start Lomet.</b> Use full paths: run <code>command -v node</code> (Windows: <code>where.exe node</code>) and <code>npm root -g</code>, then follow your tool's guide on the <a href="install.html">install page</a>.</li>
+    <li><b>You see a SyntaxError, or Lomet says Node.js is too old.</b> Both mean your Node.js is too old. Install Node.js 22.16 or newer, the LTS download from nodejs.org.</li>
+    <li><b>You upgraded Lomet.</b> Restart your AI sessions so they use the new version. In Claude Code, <code>/mcp</code> reconnects.</li>
+    <li><b>Something else.</b> Ask on <a href="https://github.com/getlomet/lomet/issues">GitHub issues</a>.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Made by Win (<a href="https://x.com/iwincws">@iwincws</a>).</p>
+  <p><a href="https://github.com/getlomet/lomet">Code</a>: Apache-2.0. The Lomet name, logo and Tenu are not covered by that license.</p>
+  <p>This site has no cookies, no analytics and no trackers.</p>
+</footer>
+</div>
+</body>
+</html>

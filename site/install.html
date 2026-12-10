@@ -1,0 +1,237 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0. The Lomet logo, wordmark, favicon and Tenu are all rights reserved, see NOTICE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Install Lomet</title>
+<meta name="description" content="Pick your AI tool and your computer. You get one short guide.">
+<link rel="icon" href="assets/lomet-32-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="index.html"><img src="assets/lomet-lockup-horizontal-ink.svg" alt="Lomet home" width="119" height="44"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="install.html" aria-current="page">Install</a></li>
+    <li><a href="privacy.html">Where your data lives</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="https://github.com/getlomet/lomet">GitHub</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<div class="hero short">
+  <h1>Install Lomet</h1>
+  <p class="lead">Pick your AI tool and your computer. You get one short guide.</p>
+</div>
+
+<!-- The picker needs the script below; without it the form stays hidden and every guide shows. -->
+<form id="picker" hidden>
+<fieldset>
+  <legend>1. Which AI tool do you use?</legend>
+  <div class="pick">
+    <input type="radio" name="app" id="a-cd" value="claude-desktop" checked><label for="a-cd">Claude Desktop<small>One file. In chat, Me only</small></label>
+    <input type="radio" name="app" id="a-cc" value="claude-code"><label for="a-cc">Claude Code<small>Terminal</small></label>
+    <input type="radio" name="app" id="a-cx" value="codex"><label for="a-cx">Codex<small>CLI, IDE, ChatGPT desktop app</small></label>
+    <input type="radio" name="app" id="a-ag" value="antigravity"><label for="a-ag">Antigravity<small>App, IDE, CLI</small></label>
+  </div>
+  <p class="small">Not sure? Pick the tool you type to most.</p>
+</fieldset>
+<fieldset>
+  <legend>2. Which computer?</legend>
+  <div class="pick">
+    <input type="radio" name="os" id="o-mac" value="mac" checked><label for="o-mac">Mac</label>
+    <input type="radio" name="os" id="o-win" value="win"><label for="o-win">Windows</label>
+    <input type="radio" name="os" id="o-lin" value="linux"><label for="o-lin">Linux</label>
+  </div>
+  <p class="small" id="os-note" aria-live="polite"></p>
+</fieldset>
+</form>
+
+<article class="guide" id="claude-desktop" data-os="mac win" aria-labelledby="h-claude-desktop">
+  <h2 id="h-claude-desktop">Claude Desktop</h2>
+  <p class="need">You also need the <code>lomet</code> command in a terminal, with Node.js 22.16 or newer (after the steps below). Rules, and cards Claude concluded on its own, wait for your approval there (<code>lomet ask</code>). Claude in Desktop has no tool to approve, pin or delete. Claude in Desktop sees Me only: it does not tell Lomet which folder you have open, so it does not see project cards. Lessons you approve in the terminal go into Me, and Claude in Desktop can use those.</p>
+  <ol class="do">
+    <li><b>Download Lomet for Claude Desktop.</b><br>
+      <a class="btn primary" href="https://github.com/getlomet/lomet/releases/latest/download/lomet.mcpb">Download lomet.mcpb</a>
+      <p class="small">For Claude Desktop on Mac and Windows. The file is not code-signed. To check it first, see <a href="https://github.com/getlomet/lomet/blob/main/docs/install-claude-desktop.md#check-the-file">Check the file</a>.</p></li>
+    <li><b>Double-click the file.</b> Claude Desktop opens and shows Lomet. (Or drag it onto Settings &gt; Extensions.)</li>
+    <li><b>Read what Lomet can do, then click Install.</b></li>
+    <li><b>Start a new chat and ask:</b> "Use Lomet to recall what you know about me."</li>
+  </ol>
+  <div class="check"><b>It worked when</b> Claude shows a Lomet tool step in the chat. On a new install it finds no cards yet. That is correct.</div>
+  <p><b>Then get the <code>lomet</code> command</b> for the terminal.</p>
+  <p class="need">You need Node.js 22.16 or newer. Check: <code>node --version</code>. Get it: nodejs.org, the LTS download.</p>
+  <div class="cmd"><code>npm install -g lomet</code><button type="button" hidden>Copy</button></div>
+  <p class="small">It worked when <code>lomet --version</code> prints a version. Keep it and the extension on the same version.</p>
+  <div class="fix"><b>Double-click does nothing?</b> Open Claude Desktop once, then drag lomet.mcpb onto Settings &gt; Extensions.</div>
+  <div class="fix"><b>Extensions is missing from Settings?</b> Your organization turned extensions off. Ask your admin.</div>
+  <div class="fix"><b>The Lomet tool fails as soon as Claude uses it?</b> Claude Desktop runs extensions with its own built-in Node.js, which may not include what Lomet needs. Open Settings &gt; Extensions &gt; Advanced settings, turn off "Use built-in Node.js for MCP", and install Node.js 22.16 or newer on this computer.</div>
+</article>
+
+<article class="guide" id="claude-code" data-os="mac win linux" aria-labelledby="h-claude-code">
+  <h2 id="h-claude-code">Claude Code</h2>
+  <ol class="do">
+    <li><b>Get Lomet.</b>
+      <p class="need">You need Node.js 22.16 or newer. Check: <code>node --version</code>. Get it: nodejs.org, the LTS download.</p>
+      <div class="cmd"><code>npm install -g lomet</code><button type="button" hidden>Copy</button></div>
+      <p class="small">It worked when <code>lomet --version</code> prints a version.</p></li>
+    <li><b>Connect it.</b>
+      <div class="cmd"><code>lomet install claude-code --yes</code><button type="button" hidden>Copy</button></div>
+      Backs up ~/.claude/settings.json, then adds Lomet's hooks. Run it without --yes first to see the change.</li>
+    <li><b>Run the <code>claude mcp add</code> line it prints.</b> It uses two absolute paths, for example after a Homebrew npm install on a Mac:
+      <div class="cmd"><code>claude mcp add --scope user lomet -- /opt/homebrew/bin/node /opt/homebrew/lib/node_modules/lomet/dist/cli.js mcp</code><button type="button" hidden>Copy</button></div>
+      <p class="small">Paths on your computer may differ.</p></li>
+    <li><b>Start a new Claude Code session.</b></li>
+  </ol>
+  <div class="check"><b>It worked when</b> <code>claude mcp list</code> shows lomet as connected. In a session, <code>/mcp</code> lists lomet.</div>
+  <div class="fix"><b>claude: command not found?</b> Claude Code is not on your PATH. Install or open Claude Code first, then run the line again.</div>
+  <div class="fix"><b>Failed to connect?</b> Run <code>lomet doctor</code>. It says what is wrong and what to run.</div>
+</article>
+
+<article class="guide" id="codex" data-os="mac win linux" aria-labelledby="h-codex">
+  <h2 id="h-codex">Codex</h2>
+  <p class="need">For the Codex CLI, the Codex IDE extension and Codex in the ChatGPT desktop app. They share one settings file, ~/.codex/config.toml, so you add Lomet once. This setup follows the Codex MCP docs. It gives Codex Me only; <a href="https://github.com/getlomet/lomet/blob/main/docs/install-codex.md">install-codex.md</a> shows how to add project cards.</p>
+  <ol class="do">
+    <li><b>Get Lomet.</b>
+      <p class="need">You need Node.js 22.16 or newer. Check: <code>node --version</code>. Get it: nodejs.org, the LTS download.</p>
+      <div class="cmd"><code>npm install -g lomet</code><button type="button" hidden>Copy</button></div>
+      <p class="small">It worked when <code>lomet --version</code> prints a version.</p></li>
+    <li><b>Print your entry</b> in a terminal:
+      <div class="cmd"><code>lomet install codex</code><button type="button" hidden>Copy</button></div>
+      <p class="small">It prints the entry with the full paths of Node.js and Lomet, because an app started from the Dock or the Start menu often cannot find node or lomet by itself. It writes nothing.</p></li>
+    <li><b>Open ~/.codex/config.toml</b> (make it if it isn't there) and paste the entry.
+      <p class="small">On Windows the file is %USERPROFILE%\.codex\config.toml. On macOS and Linux you can run the <code>codex mcp add</code> line it prints instead. To write the entry by hand, see <a href="https://github.com/getlomet/lomet/blob/main/docs/install-codex.md">install-codex.md</a>.</p></li>
+    <li><b>Restart Codex</b>, your editor or the ChatGPT desktop app.</li>
+  </ol>
+  <div class="check"><b>It worked when</b> <code>codex mcp list</code> shows lomet. In the Codex CLI, <code>/mcp</code> lists it. In the ChatGPT desktop app, Settings &gt; MCP servers lists it.</div>
+  <div class="fix"><b>The server fails to start?</b> Check that both paths are complete, then run <code>lomet doctor</code>.</div>
+</article>
+
+<article class="guide" id="antigravity" data-os="mac win linux" aria-labelledby="h-antigravity">
+  <h2 id="h-antigravity">Antigravity</h2>
+  <p class="need">For the Antigravity CLI, IDE and App. The CLI and the IDE read ~/.gemini/config/mcp_config.json. For the App, Customizations &gt; Installed &gt; MCP Servers &gt; Copy Config File Path shows the file it reads. This setup follows Antigravity's MCP docs. It gives Antigravity Me only; <a href="https://github.com/getlomet/lomet/blob/main/docs/install-antigravity.md">install-antigravity.md</a> shows how to add project cards.</p>
+  <ol class="do">
+    <li><b>Get Lomet.</b>
+      <p class="need">You need Node.js 22.16 or newer. Check: <code>node --version</code>. Get it: nodejs.org, the LTS download.</p>
+      <div class="cmd"><code>npm install -g lomet</code><button type="button" hidden>Copy</button></div>
+      <p class="small">It worked when <code>lomet --version</code> prints a version.</p></li>
+    <li><b>Print your entry</b> in a terminal:
+      <div class="cmd"><code>lomet install antigravity</code><button type="button" hidden>Copy</button></div>
+      <p class="small">It prints the entry with the full paths of Node.js and Lomet, because an app started from the Dock or the Start menu often cannot find node or lomet by itself. It writes nothing.</p></li>
+    <li><b>Open ~/.gemini/config/mcp_config.json</b> (for the Antigravity App, the file that Customizations &gt; Installed &gt; MCP Servers &gt; Copy Config File Path gives) and paste the entry.
+      <p class="small">If the file already has mcpServers, add only the "lomet" entry inside it. On macOS and Linux you can run the <code>agy mcp add</code> line it prints instead. To write the entry by hand, see <a href="https://github.com/getlomet/lomet/blob/main/docs/install-antigravity.md">install-antigravity.md</a>.</p></li>
+    <li><b>Restart Antigravity.</b></li>
+  </ol>
+  <div class="check"><b>It worked when</b> <code>agy mcp list</code> shows lomet. In the Antigravity CLI, <code>/mcp</code> shows it as connected. In the App, Customizations &gt; Installed &gt; MCP Servers lists it.</div>
+  <div class="fix"><b>The server fails to start?</b> Check that both paths are complete, then run <code>lomet doctor</code>.</div>
+</article>
+
+<section aria-labelledby="next">
+  <h2 id="next">Next: make your first project</h2>
+  <p>Open a terminal in your work folder and run <code>lomet project</code>. It asks for a name and whether the project is secret.</p>
+  <p>A project does nothing for Claude Desktop, or for Codex and Antigravity with the entry above. They see Me only.</p>
+  <p>Check what the AI sees: <code>lomet now</code></p>
+  <pre class="term"><span class="l"><span class="p">$</span> lomet now</span>
+<span class="l">Project: MV Client A  (from folder ~/Work/mv-client-a)</span>
+<span class="l">AI sees: 24 cards from Me, 18 from MV Client A</span>
+<span class="l">AI can't see: 5 other projects (2 secret)</span></pre>
+  <p class="rule">"Project info stays in the project. Lessons carry over to your other work only when you approve them."</p>
+</section>
+
+<section aria-labelledby="uninstall">
+  <h2 id="uninstall">Uninstall</h2>
+  <ul>
+    <li>Claude Desktop: Settings &gt; Extensions, Lomet, Uninstall.</li>
+    <li>Claude Code: <code>lomet uninstall claude-code --yes</code>, then <code>claude mcp remove --scope user lomet</code> (the line the uninstall prints).</li>
+    <li>Codex: <code>codex mcp remove lomet</code></li>
+    <li>Antigravity: <code>agy mcp remove lomet</code>, or delete the "lomet" entry from ~/.gemini/config/mcp_config.json.</li>
+  </ul>
+  <p><b>Uninstalling never deletes your memory.</b> It stays in ~/.lomet until you delete it.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made by Win (<a href="https://x.com/iwincws">@iwincws</a>).</p>
+  <p><a href="https://github.com/getlomet/lomet">Code</a>: Apache-2.0. The Lomet name, logo and Tenu are not covered by that license.</p>
+  <p>This site has no cookies, no analytics and no trackers.</p>
+</footer>
+</div>
+<script>
+// Own code, Apache-2.0. No network, no storage. Without it the picker stays
+// hidden, every guide shows and the copy buttons stay hidden.
+(function () {
+  var picker = document.getElementById("picker");
+  var note = document.getElementById("os-note");
+  var guides = [].slice.call(document.querySelectorAll(".guide"));
+  var osName = { mac: "Mac", win: "Windows", linux: "Linux" };
+
+  function checked(name) {
+    var input = picker.querySelector("input[name=" + name + "]:checked");
+    return input ? input.value : "";
+  }
+  function osInput(os) {
+    return picker.querySelector("input[name=os][value=" + os + "]");
+  }
+  function show() {
+    var guide = document.getElementById(checked("app"));
+    var supported = guide.getAttribute("data-os").split(" ");
+    var title = guide.querySelector("h2").textContent;
+    var runsOn = [];
+    var unavailable = false;
+    Object.keys(osName).forEach(function (os) {
+      var unsupported = supported.indexOf(os) < 0;
+      osInput(os).disabled = unsupported;
+      if (unsupported) unavailable = true;
+      else runsOn.push(osName[os]);
+    });
+    if (supported.indexOf(checked("os")) < 0) osInput(supported[0]).checked = true;
+    note.textContent = unavailable ? title + " runs on " + runsOn.join(" and ") + "." : "";
+    guides.forEach(function (other) {
+      other.hidden = other !== guide;
+    });
+  }
+  function pickFromHash() {
+    var wanted = location.hash.slice(1);
+    [].slice.call(picker.querySelectorAll("input[name=app]")).forEach(function (input) {
+      if (input.value === wanted) {
+        input.checked = true;
+        show();
+      }
+    });
+  }
+
+  picker.hidden = false;
+  picker.addEventListener("submit", function (event) {
+    event.preventDefault();
+  });
+  picker.addEventListener("change", function () {
+    show();
+    history.replaceState(null, "", "#" + checked("app"));
+  });
+  window.addEventListener("hashchange", pickFromHash);
+  show();
+  pickFromHash();
+
+  if (navigator.clipboard) {
+    document.querySelectorAll(".cmd button").forEach(function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () {
+        navigator.clipboard.writeText(button.previousElementSibling.textContent).then(function () {
+          button.textContent = "Copied";
+          setTimeout(function () {
+            button.textContent = "Copy";
+          }, 1600);
+        });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

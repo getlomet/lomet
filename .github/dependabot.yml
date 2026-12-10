@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      dev-tooling:
+        dependency-type: development
+    # TypeScript 7 has no JavaScript compiler API and fails to install with
+    # typescript-eslint 8 (peer typescript >=4.8.4 <6.1.0). Vitest 5 and
+    # @vitest/coverage-v8 5 are held until someone checks them against the
+    # CI matrix. Do not take those majors until then.
+    # @types/node majors above our lowest supported Node (22) would describe
+    # a newer Node than engines and CI cover.
+    ignore:
+      - dependency-name: typescript
+        versions: [">=7"]
+      - dependency-name: vitest
+        versions: [">=5"]
+      - dependency-name: "@vitest/coverage-v8"
+        versions: [">=5"]
+      - dependency-name: "@types/node"
+        versions: [">=23"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

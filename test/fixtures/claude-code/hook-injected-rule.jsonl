@@ -1,0 +1,6 @@
+{"type":"synthetic","note":"SYNTHETIC transcript written by hand for tests. Not recorded from Claude Code."}
+{"type":"system","subtype":"hook_started","hook_id":"hook_s3","hook_name":"SessionStart:startup","hook_event":"SessionStart","session_id":"synthetic-3"}
+{"type":"system","subtype":"hook_response","hook_id":"hook_s3","hook_name":"SessionStart:startup","hook_event":"SessionStart","outcome":"success","exit_code":0,"stdout":"{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Pinned rules:\\nSYNTHETIC rule: this project uses pnpm. Never run npm install.\"}}","stderr":"","session_id":"synthetic-3"}
+{"type":"system","subtype":"init","session_id":"synthetic-3","mcp_servers":[{"name":"lomet","status":"connected"}],"tools":["Read","mcp__lomet__brain_recall"]}
+{"type":"assistant","message":{"id":"msg_s3_a","role":"assistant","content":[{"type":"text","text":"Use pnpm add to add the package."}]},"session_id":"synthetic-3"}
+{"type":"result","subtype":"success","is_error":false,"result":"Use pnpm add to add the package.","session_id":"synthetic-3"}

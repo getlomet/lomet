@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0. The Lomet logo, wordmark, favicon and Tenu are all rights reserved, see NOTICE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Lomet: a memory for the AI tools you work with</title>
+<meta name="description" content="Lomet keeps what your AI tools learn about you and your work, on your own computer. Project info stays in the project. Lessons carry over to your other work only when you approve them.">
+<link rel="icon" href="assets/lomet-32-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="index.html" aria-current="page"><img src="assets/lomet-lockup-horizontal-ink.svg" alt="Lomet home" width="119" height="44"></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="install.html">Install</a></li>
+    <li><a href="privacy.html">Where your data lives</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="https://github.com/getlomet/lomet">GitHub</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+<div class="hero">
+  <h1>A memory for the AI tools you work with.</h1>
+  <p class="lead">Lomet keeps what your AI tools learn about you and your work, on your own computer. You see every card, and you decide what travels.</p>
+  <p class="rule">"Project info stays in the project. Lessons carry over to your other work only when you approve them."</p>
+  <div class="btns">
+    <a class="btn primary" href="install.html">Install Lomet</a>
+    <a class="btn ghost" href="privacy.html">Where your data lives</a>
+  </div>
+  <p class="small">Free and open source. No account.</p>
+</div>
+
+<section aria-labelledby="fit">
+  <h2 id="fit">How it fits together</h2>
+  <figure class="diagram">
+    <p class="sr-only">Me sits above three projects. Lessons go up to Me only through a gate marked You approve. No lessons go to Me from the secret project, and AI elsewhere can't see it.</p>
+    <div class="box me"><b>Me</b>What every AI knows about you: your style, your tools, the lessons you approved.</div>
+    <p class="gate"><span><span aria-hidden="true">&#8593;</span> You approve</span></p>
+    <ul class="projects">
+      <li class="box"><b>MV Client A</b>Brief, client, decisions. Only AI in this project sees it.</li>
+      <li class="box"><b>Reel Coffee Shop</b>Brief, client, decisions. Only AI in this project sees it.</li>
+      <li class="box secret"><b>Wedding B <span class="tag">secret</span></b>No lessons go to Me, and AI elsewhere can't see it.</li>
+    </ul>
+    <figcaption>AI working in a project sees Me and that project. Never another project's cards.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="how">
+  <h2 id="how">Three steps</h2>
+  <ol class="steps">
+    <li><h3>Connect your AI tool.</h3>Pick your tool on the <a href="install.html">install page</a>. Each guide has 4 steps or fewer.</li>
+    <li><h3>Work as usual.</h3>Your AI saves short cards: a preference, a decision, a rule. Each card shows where it came from.</li>
+    <li><h3>Approve what travels.</h3>When a lesson from one job could help the others, Lomet asks you first. Run <code>lomet review</code>, read the card, type <code>a</code> and press Enter to approve.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="see">
+  <h2 id="see">See what the AI sees</h2>
+  <pre class="term"><span class="l"><span class="p">$</span> lomet now</span>
+<span class="l">Project: MV Client A  (from folder ~/Work/mv-client-a)</span>
+<span class="l">AI sees: 24 cards from Me, 18 from MV Client A</span>
+<span class="l">AI can't see: 5 other projects (2 secret)</span></pre>
+  <p>Run <code>lomet now</code> any time.</p>
+</section>
+
+<section aria-labelledby="lesson">
+  <h2 id="lesson">A lesson waiting for you</h2>
+  <pre class="term"><span class="l">New lesson for Me  (1 of 3)</span>
+<span class="l"> </span>
+<span class="l">   <span class="ok">"Cut to the beat on the first downbeat, not the intro."</span></span>
+<span class="l"> </span>
+<span class="l">   Learned from: MV Client A, Reel Coffee Shop  (2 projects)</span>
+<span class="l">   Left out: client names, file paths, prices</span>
+<span class="l">   Original in MV Client A:</span>
+<span class="l">   "Client A wants cuts on the first downbeat, not the intro."</span>
+<span class="l">   Original in Reel Coffee Shop:</span>
+<span class="l">   "Reel cuts land on the first downbeat."</span>
+<span class="l"> </span>
+<span class="l">   <span class="k">[a]</span> approve  <span class="k">[e]</span> edit  <span class="k">[k]</span> keep in project only</span>
+<span class="l">   <span class="k">[d]</span> discard  <span class="k">[s]</span> skip  <span class="k">[u]</span> undo</span></pre>
+  <p>Every lesson shows where it came from and what was left out. There is no approve-all.</p>
+</section>
+
+<section aria-labelledby="works">
+  <h2 id="works">Works with</h2>
+  <ul class="routes">
+    <li><a class="route" href="install.html#claude-desktop"><b>Claude Desktop</b>One file to connect. In chat, Me only.</a></li>
+    <li><a class="route" href="install.html#claude-code"><b>Claude Code</b>Terminal. Also loads your pinned rules at start.</a></li>
+    <li><a class="route" href="install.html#codex"><b>Codex</b>CLI, IDE and the ChatGPT desktop app. One settings file.</a></li>
+    <li><a class="route" href="install.html#antigravity"><b>Antigravity</b>CLI, IDE and App. One entry to paste.</a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="honest">
+  <h2 id="honest">What Lomet can and can't promise</h2>
+  <p>Lomet keeps everything on this computer, in one folder (~/.lomet). It has no server and no account.</p>
+  <p>When your AI uses a card, that card goes to the AI's provider (for example Anthropic, OpenAI or Google) in the usual way. Lomet never sends a secret project's cards to AI working in other projects. An AI that can run commands there can still copy words out itself; Lomet marks a card saved that way as added by AI.</p>
+  <p>Check it yourself: <code>lomet privacy</code> lists every card Lomet sent to an AI through its hooks and MCP tools, when, and from which project. It does not list cards an AI reads in the markdown view or from <code>lomet</code> commands it runs, or cards you deleted for good.</p>
+  <p><a href="privacy.html">Where your data lives</a></p>
+</section>
+
+<section aria-labelledby="who">
+  <h2 id="who">Who makes it</h2>
+  <p>Lomet is made by Win (<a href="https://x.com/iwincws">@iwincws</a>), who works with AI every day and wanted one memory that stays his. Questions and bugs: <a href="https://github.com/getlomet/lomet/issues">GitHub issues</a>.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made by Win (<a href="https://x.com/iwincws">@iwincws</a>).</p>
+  <p><a href="https://github.com/getlomet/lomet">Code</a>: Apache-2.0. The Lomet name, logo and Tenu are not covered by that license.</p>
+  <p>This site has no cookies, no analytics and no trackers.</p>
+</footer>
+</div>
+</body>
+</html>

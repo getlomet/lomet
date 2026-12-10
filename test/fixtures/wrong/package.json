@@ -1,0 +1,8 @@
+{
+  "name": "wrong-fixture",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest"
+  }
+}

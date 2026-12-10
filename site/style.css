@@ -1,0 +1,669 @@
+/* SPDX-License-Identifier: Apache-2.0 AND LicenseRef-Lomet-Brand */
+/* The brand color values here are all rights reserved, not Apache-2.0 (LICENSE-BRAND).
+   lomet.dev style. Layout and light colors from the site design;
+   dark colors from the terminal tokens in src/output/tokens.json (hex, made for ink).
+   Every font is self-hosted with its OFL text beside it; no request leaves the site. */
+@font-face {
+  font-family: "Fredoka";
+  src: url(fonts/Fredoka-Variable.ttf) format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url(fonts/IBMPlexSans-Variable.ttf) format("truetype");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  src: url(fonts/IBMPlexSansThai-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Thai";
+  src: url(fonts/IBMPlexSansThai-Medium.ttf) format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(fonts/IBMPlexMono-Regular.ttf) format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url(fonts/IBMPlexMono-Medium.ttf) format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Named by role, so the dark scheme only swaps values. Contrast is tested in
+   test/unit/site/site.test.ts. */
+:root {
+  color-scheme: light dark;
+  --bg: #f3ecdd;
+  --fg: #161712;
+  --surface: #fbf7ee;
+  --surface-2: #eae3d2;
+  --line: #d9d0bc;
+  --brand: #5e6b3a;
+  --brand-text: #5e6b3a;
+  --on-brand: #f3ecdd;
+  --ok: #4f6b2a;
+  --ok-bg: #eef0e2;
+  --warn: #7f6320;
+  --warn-bg: #f7efd9;
+  --err: #72232b;
+  --err-bg: #f4e6e2;
+  --gold: #c6a56a;
+  --dim: #5c5e50;
+  --strip-bg: #161712;
+  --strip-fg: #f3ecdd;
+  --term-bg: #161712;
+  --term-fg: #f3ecdd;
+  --t-ok: #a3b86c;
+  --t-warn: #d9b877;
+  --t-dim: #8f917f;
+  --sans: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --head: "Fredoka", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161712;
+    --fg: #f3ecdd;
+    --surface: #1f211a;
+    --surface-2: #26281f;
+    --line: #3a3c31;
+    --brand-text: #a3b86c;
+    --ok: #a3b86c;
+    --ok-bg: #1e2416;
+    --warn: #d9b877;
+    --warn-bg: #2a2618;
+    --err: #e5707b;
+    --err-bg: #2a1a1b;
+    --dim: #8f917f;
+    --strip-bg: #1f211a;
+    --term-bg: #0e0f0b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.6 var(--sans);
+}
+a {
+  color: var(--brand-text);
+  text-underline-offset: 3px;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible + label {
+  outline: 3px solid var(--fg);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: 16px;
+  top: 8px;
+  background: var(--surface);
+  color: var(--fg);
+  padding: 8px 12px;
+  z-index: 1;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.status {
+  background: var(--strip-bg);
+  color: var(--strip-fg);
+  font-size: 14px;
+  text-align: center;
+  padding: 8px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+header.top .logo {
+  display: block;
+  border-radius: 12px;
+}
+header.top img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+/* The logo is drawn in ink and stays unmodified, so on dark it sits on cream. */
+@media (prefers-color-scheme: dark) {
+  header.top .logo {
+    background: #f3ecdd;
+    padding: 4px 10px;
+  }
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+nav a {
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 500;
+}
+nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 60px);
+}
+h2 {
+  font-size: clamp(26px, 3.6vw, 36px);
+}
+h3 {
+  font-size: 21px;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+.hero {
+  padding: 40px 0 56px;
+}
+.hero.short {
+  padding-bottom: 8px;
+}
+.lead {
+  font-size: 20px;
+  max-width: 640px;
+}
+.rule {
+  font-family: var(--head);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+  color: var(--brand-text);
+  border-left: 6px solid var(--brand-text);
+  padding: 4px 0 4px 18px;
+  margin: 28px 0;
+  max-width: 760px;
+}
+.btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--fg);
+}
+.btn.primary {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
+}
+.btn.ghost {
+  color: var(--fg);
+  background: transparent;
+}
+.btn[aria-disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  margin-top: 8px;
+}
+.small {
+  font-size: 14px;
+  color: var(--dim);
+}
+section {
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Home: how it fits together */
+.diagram {
+  display: grid;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0;
+}
+.box {
+  background: var(--surface);
+  border: 2px solid var(--fg);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.box.me {
+  border-color: var(--brand-text);
+  border-width: 3px;
+}
+.box b {
+  font-family: var(--head);
+  font-size: 20px;
+  display: block;
+}
+.gate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--ok);
+}
+.gate::before,
+.gate::after {
+  content: "";
+  flex: 1;
+  max-width: 120px;
+  border-top: 2px dashed var(--ok);
+}
+.gate span {
+  border: 2px solid var(--ok);
+  border-radius: 999px;
+  padding: 4px 14px;
+  background: var(--surface);
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.box.secret {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+.tag {
+  display: inline-block;
+  font: 500 13px var(--mono);
+  border: 1.5px solid var(--fg);
+  border-radius: 6px;
+  padding: 0 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.diagram figcaption {
+  margin-top: 4px;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  counter-reset: s;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+.steps li::before {
+  counter-increment: s;
+  content: counter(s);
+  font: 600 22px var(--head);
+  color: var(--on-brand);
+  background: var(--brand);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+.term {
+  background: var(--term-bg);
+  color: var(--term-fg);
+  font: 15px/1.55 var(--mono);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 16px 18px;
+  /* Each line is a .l block, so nothing here needs to scroll or hide. */
+  white-space: normal;
+  margin: 12px 0;
+}
+/* Long lines wrap and the wrapped part indents 3 cells, as the CLI does.
+   Leading spaces in the markup keep the first line's own indent. */
+.term .l {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: 3ch;
+  text-indent: -3ch;
+}
+.term .p {
+  color: var(--t-dim);
+}
+.term .ok {
+  color: var(--t-ok);
+}
+.term .k {
+  color: var(--t-warn);
+}
+.routes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.route {
+  display: block;
+  height: 100%;
+  background: var(--surface);
+  border: 2px solid var(--fg);
+  border-radius: 12px;
+  padding: 14px;
+  text-decoration: none;
+  color: var(--fg);
+}
+.route b {
+  display: block;
+  font-family: var(--head);
+  font-size: 18px;
+}
+.route .lim {
+  color: var(--warn);
+  font-weight: 600;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-weight: 600;
+  background: var(--surface-2);
+}
+footer {
+  padding: 32px 0 48px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--dim);
+}
+footer p {
+  margin: 4px 0;
+}
+
+/* Install */
+fieldset {
+  border: 0;
+  margin: 0 0 22px;
+  padding: 0;
+}
+legend {
+  font: 600 21px var(--head);
+  margin-bottom: 10px;
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pick input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.pick label {
+  display: block;
+  border: 2px solid var(--fg);
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 500;
+  min-width: 140px;
+}
+.pick label small {
+  display: block;
+  font-weight: 400;
+  color: var(--dim);
+  font-size: 13px;
+}
+.pick input:checked + label {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
+}
+.pick input:checked + label small {
+  color: var(--on-brand);
+}
+.pick input:disabled + label {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+.guide {
+  background: var(--surface);
+  border: 2px solid var(--fg);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 18px 0;
+}
+.guide[hidden] {
+  display: none;
+}
+.guide ol.do {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: g;
+  margin: 16px 0;
+}
+.guide ol.do > li {
+  position: relative;
+  padding: 0 0 16px 52px;
+  counter-increment: g;
+}
+.guide ol.do > li::before {
+  content: counter(g);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fg);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font: 600 18px var(--head);
+}
+.cmd {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 8px 0;
+  max-width: 100%;
+}
+.cmd code {
+  flex: 1;
+  min-width: 0;
+  background: var(--term-bg);
+  color: var(--term-fg);
+  font: 15px var(--mono);
+  padding: 10px 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.cmd button {
+  font: 600 14px var(--sans);
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 0 14px;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  min-width: 72px;
+}
+/* Copy buttons appear only when the script runs. */
+.cmd:has(button:not([hidden])) code {
+  border-radius: 10px 0 0 10px;
+}
+.cmd button[hidden] {
+  display: none;
+}
+.need {
+  border-left: 5px solid var(--gold);
+  background: var(--warn-bg);
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0;
+}
+.limit {
+  border: 2px solid var(--warn);
+  background: var(--warn-bg);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.limit b {
+  color: var(--warn);
+}
+.check {
+  border-left: 5px solid var(--ok);
+  padding: 8px 14px;
+  margin: 10px 0;
+  background: var(--ok-bg);
+  border-radius: 0 10px 10px 0;
+}
+.check b {
+  color: var(--ok);
+}
+.fix {
+  border-left: 5px solid var(--err);
+  padding: 8px 14px;
+  margin: 10px 0;
+  background: var(--err-bg);
+  border-radius: 0 10px 10px 0;
+}
+.fix b {
+  color: var(--err);
+}
+.confirm {
+  font: 500 12px var(--mono);
+  color: var(--warn);
+  border: 1px solid var(--warn);
+  border-radius: 5px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.why {
+  font-size: 14px;
+  color: var(--dim);
+}
+
+/* Docs */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  list-style: none;
+  padding: 0;
+}
+.prose {
+  max-width: 760px;
+}
+
+@media (max-width: 860px) {
+  .routes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+  .projects,
+  .steps,
+  .routes {
+    grid-template-columns: 1fr;
+  }
+  .pick label {
+    min-width: 0;
+    flex: 1 1 44%;
+  }
+  nav ul {
+    gap: 14px;
+    font-size: 15px;
+  }
+  .guide {
+    padding: 18px;
+  }
+  .guide ol.do > li {
+    padding-left: 46px;
+  }
+  table {
+    font-size: 13px;
+  }
+  th,
+  td {
+    padding: 8px;
+  }
+}

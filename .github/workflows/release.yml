@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: Apache-2.0
+# Publishes a release when a version tag (v1.2.3) is pushed: the npm package
+# with provenance, and lomet.mcpb with its SHA-256 file and a build
+# attestation on the GitHub release. Not run yet: provenance and attestations
+# need a public repository. Settings that files cannot hold (the npm
+# environment's reviewers, tag rules, the npm trusted publisher) are listed in
+# docs/releasing.md.
+name: release
+
+on:
+  push:
+    # GitHub filter patterns: "+" repeats the range before it, "." is literal.
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: version tag on main, version, checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history and every branch, so the tag can be checked against main.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: tag is a version tag on a commit of main
+        run: |
+          set -euo pipefail
+          if [[ ! "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::${GITHUB_REF_NAME} is not a version tag like v1.2.3"
+            exit 1
+          fi
+          tag_commit="$(git rev-parse "refs/tags/${GITHUB_REF_NAME}^{commit}")"
+          if [ "$(git rev-parse HEAD)" != "${tag_commit}" ]; then
+            echo "::error::the checked out commit is not the commit of ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "${tag_commit}" origin/main; then
+            echo "::error::${GITHUB_REF_NAME} points at a commit that is not on main"
+            exit 1
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: tag matches package.json version
+        run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - run: npm run check
+      - run: npm run package:check
+
+  publish:
+    name: publish to npm
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # npm trusted publishing (OIDC) needs npm 11.5.1 or newer, which Node 24 ships.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm is new enough for trusted publishing
+        run: |
+          npm_version="$(npm --version)"
+          node -e '
+            const [major, minor, patch] = process.argv[1].split(".").map(Number);
+            const ok = major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1)));
+            if (!ok) { console.error(`npm ${process.argv[1]} is older than 11.5.1`); process.exit(1); }
+          ' "${npm_version}"
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - run: npm run build
+      - run: npm run package:check
+      # With a trusted publisher registered on npmjs.com, npm signs in with
+      # this job's OIDC token and no secret is used. NPM_TOKEN is only for the
+      # first publish, before the package exists on npm; delete the secret
+      # once the trusted publisher is set (docs/releasing.md).
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  github-release:
+    name: lomet.mcpb on the GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: node --version
+      - run: npm ci --ignore-scripts
+      - run: npm run mcpb
+      - name: SHA-256 file
+        working-directory: dist
+        run: sha256sum lomet.mcpb > lomet.mcpb.sha256
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/lomet.mcpb
+      - name: create the release with lomet.mcpb and its SHA-256 file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/lomet.mcpb dist/lomet.mcpb.sha256 \
+            --verify-tag \
+            --title "${GITHUB_REF_NAME}" \
+            --notes "Changes: see CHANGELOG.md. lomet.mcpb is not code-signed. Check it with lomet.mcpb.sha256 and gh attestation verify, as docs/install-claude-desktop.md describes."

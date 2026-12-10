@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.claude/settings.local.json
+.env
+.env.*
+# Eval datasets are supplied by the user and never committed (docs/memory-design.md).
+eval/data/
