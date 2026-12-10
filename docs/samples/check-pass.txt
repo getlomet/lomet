@@ -1,0 +1,4 @@
+lomet check is experimental. Some lines it flags may still be correct.
+✓  6 facts checked, all current
+
+Tenu found nothing stale. All facts still true.

@@ -1,0 +1,22 @@
+{
+  "manifest_version": "0.3",
+  "display_name": "Lomet",
+  "description": "A memory for your AI, kept on this computer. Project info stays in the project.",
+  "long_description": "Lomet keeps what Claude learns about you and your work as short cards, on this computer. Lomet itself sends nothing.\n\n**Project info stays in the project. Lessons carry over to your other work only when you approve them.**\n\n- **Me**: what every AI tool you connect knows about you.\n- **Project**: one for each piece of work, usually a folder.\n- **Secret**: cards in a secret project stay in that project. They never go to Me, and AI in other projects can't see them.\n\nIn Claude Desktop, Claude sees Me only: Desktop does not tell Lomet which folder you have open.\n\nClaude can save, find and correct cards, but not approve or delete them. Rules, and cards Claude concluded on its own, wait for your approval: install the Lomet command in a terminal (see the Lomet README), then run `lomet ask`.\n\nCards Claude uses are sent to Anthropic with your chat. `lomet privacy` lists cards Lomet's tools sent.",
+  "author": { "name": "Chawin Sumitra", "url": "https://x.com/iwincws" },
+  "documentation": "https://github.com/getlomet/lomet/blob/main/docs/install-claude-desktop.md",
+  "support": "https://github.com/getlomet/lomet/issues",
+  "keywords": ["memory", "projects", "privacy", "local"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/lomet.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/lomet.js", "mcp", "--me-only"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=22.16.0" }
+  }
+}

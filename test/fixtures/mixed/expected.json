@@ -1,0 +1,10 @@
+{
+  "summary": {
+    "facts": 5,
+    "wrong": 2,
+    "warn": 2,
+    "pass": 0,
+    "unchecked": 1,
+    "exitCode": 1
+  }
+}

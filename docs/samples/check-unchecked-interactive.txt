@@ -1,0 +1,15 @@
+lomet check is experimental. Some lines it flags may still be correct.
+   [1m-[0m      
+   |      [1mAGENTS.md[0m
+  /--\    [1m-  [0mline 3 not checked: no Node version set in repo
+ ( .. )   [1m-  [0mline 4 not checked: no go.mod
+ (____)   [1m-  [0mline 5 not checked: no package.json
+          [1m-  [0mline 5 not checked: workspace commands are skipped
+          [1m-  [0mline 6 not checked: package-manager: no package.json
+          [1m-  [0mline 6 not checked: script: no package.json
+          [1m-  [0mline 7 not checked: no Makefile
+          [1m-  [0mline 8 not checked: path is in .gitignore
+          [1m-  [0mline 9 not checked: path is outside the repo
+          [1m-  [0mline 10 bad lomet comment: not a real YYYY-MM-DD date
+          
+          Tenu could not check 10 facts.

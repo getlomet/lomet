@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "tasksFile": "tasks.json",
+  "sha256": "ec8ac57ad3a966a5bb85dee7771499387b638b67687a42448e2a07f188d89cca",
+  "note": "Locks the Claude Code task set written by the Lomet maintainers (30 memory, 10 control, 10 rule-trap). Never edited after results are seen. On 2026-12-06 the author fields were set to \"Lomet maintainers\" before the repository was opened; seeds, prompts and checks are unchanged. Previous sha256: 4259298d85e48472947ab81acc78b2480c63c5eb4f6858d02d0f33a781064e25."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "workspaces-fixture",
+  "private": true,
+  "scripts": {
+    "build:image": "docker build .",
+    "lint": "eslint ."
+  }
+}

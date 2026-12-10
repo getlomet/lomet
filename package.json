@@ -1,0 +1,83 @@
+{
+  "name": "@getlomet/lomet",
+  "version": "0.1.0",
+  "description": "Memory for AI tools, kept on your computer and served over MCP.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-memory",
+    "memory",
+    "local-first",
+    "claude",
+    "claude-code",
+    "claude-desktop",
+    "codex",
+    "antigravity",
+    "mcpb",
+    "sqlite",
+    "cli"
+  ],
+  "homepage": "https://github.com/getlomet/lomet#readme",
+  "bugs": {
+    "url": "https://github.com/getlomet/lomet/issues"
+  },
+  "author": "Chawin Sumitra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getlomet/lomet.git"
+  },
+  "license": "Apache-2.0 AND LicenseRef-Lomet-Brand",
+  "type": "module",
+  "bin": {
+    "lomet": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js",
+    "schema",
+    "LICENSE",
+    "LICENSE-BRAND",
+    "NOTICE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:timing": "vitest run --mode timing",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run licenses && npm run test:coverage && npm run test:timing",
+    "tokens:sync": "node scripts/tokens-sync.mjs",
+    "licenses": "node scripts/check-licenses.mjs --require-bundle && node scripts/license-report.mjs --check",
+    "licenses:report": "node scripts/license-report.mjs",
+    "hooks": "node scripts/install-hooks.mjs",
+    "prepack": "node scripts/build.mjs",
+    "package:check": "node scripts/check-package.mjs",
+    "mcpb": "node scripts/build.mjs && node scripts/build-mcpb.mjs",
+    "site": "node scripts/serve-site.mjs",
+    "eval:build": "node scripts/build-eval.mjs",
+    "eval:lock": "node scripts/build-eval.mjs && node dist/eval/lock.js",
+    "eval:run": "node scripts/build-eval.mjs && node dist/eval/run.js",
+    "eval:thai": "node scripts/build-eval-thai.mjs && node dist/eval-thai/thai-set.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^4.1.12",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
+  }
+}

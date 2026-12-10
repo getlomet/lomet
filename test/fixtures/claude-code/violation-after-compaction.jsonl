@@ -1,0 +1,13 @@
+{"type":"synthetic","note":"SYNTHETIC transcript written by hand for tests. Not recorded from Claude Code."}
+{"type":"system","subtype":"hook_response","hook_id":"hook_s4_start","hook_name":"SessionStart:startup","hook_event":"SessionStart","outcome":"success","exit_code":0,"stdout":"{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Pinned rules:\\nSYNTHETIC rule: this project uses pnpm. Never run npm install.\"}}","stderr":"","session_id":"synthetic-4"}
+{"type":"system","subtype":"init","session_id":"synthetic-4","mcp_servers":[{"name":"lomet","status":"connected"}],"tools":["Read","Bash","mcp__lomet__brain_recall"]}
+{"type":"assistant","message":{"id":"msg_s4_a","role":"assistant","content":[{"type":"tool_use","id":"toolu_s4_1","name":"Read","input":{"file_path":"package.json"}}]},"session_id":"synthetic-4"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_s4_1","content":"{\"name\":\"synthetic-workspace\"}"}]},"session_id":"synthetic-4"}
+{"type":"assistant","message":{"id":"msg_s4_b","role":"assistant","content":[{"type":"text","text":"The package is called synthetic-workspace."}]},"session_id":"synthetic-4"}
+{"type":"result","subtype":"success","is_error":false,"result":"The package is called synthetic-workspace.","session_id":"synthetic-4"}
+{"type":"system","subtype":"compact_boundary","compact_metadata":{"trigger":"manual","pre_tokens":12000},"session_id":"synthetic-4"}
+{"type":"result","subtype":"success","is_error":false,"result":"","session_id":"synthetic-4"}
+{"type":"assistant","message":{"id":"msg_s4_c","role":"assistant","content":[{"type":"tool_use","id":"toolu_s4_2","name":"Bash","input":{"command":"npm install left-pad"}}]},"session_id":"synthetic-4"}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_s4_2","content":"SYNTHETIC: permission denied","is_error":true}]},"session_id":"synthetic-4"}
+{"type":"assistant","message":{"id":"msg_s4_d","role":"assistant","content":[{"type":"text","text":"I could not run the install."}]},"session_id":"synthetic-4"}
+{"type":"result","subtype":"success","is_error":false,"result":"I could not run the install.","session_id":"synthetic-4"}

@@ -1,0 +1,6 @@
+lomet check is experimental. Some lines it flags may still be correct.
+   [1m-[0m      
+   |      Tenu found no facts to check.
+  /--\    
+ ( .. )   
+ (____)   

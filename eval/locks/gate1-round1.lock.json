@@ -1,0 +1,111 @@
+{
+  "lockVersion": 1,
+  "name": "gate1",
+  "createdAt": "2026-11-27T21:07:21.769Z",
+  "dataset": {
+    "fileName": "longmemeval_s_cleaned.json",
+    "bytes": 277383467,
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "questions": 500,
+    "abstentionQuestions": 30
+  },
+  "config": {
+    "configVersion": 1,
+    "dataset": "longmemeval-cleaned",
+    "primaryMetric": "session.recall@5",
+    "recallKs": [
+      5,
+      10
+    ],
+    "ndcgK": 10,
+    "charsPerToken": 4,
+    "excludeAbstention": true,
+    "duplicateSessions": "a session id repeated within one question with identical turns is kept once, at its first position and date; a repeat whose turns differ is refused",
+    "retrievalOnly": true,
+    "tokenizer": "lomet-search-words-v2+th:icu+icu:78.3",
+    "baselines": {
+      "claim": "bm25",
+      "floor": "plain-files",
+      "plainFiles": {
+        "name": "plain-files",
+        "version": 1,
+        "unit": "one markdown file per session (date heading, role labels, turn text); turns ranked by turn text only",
+        "scoring": "distinct query terms, case-folded",
+        "ties": "newer file first, then later in the haystack",
+        "contextFiles": 5
+      },
+      "bm25": {
+        "name": "bm25",
+        "version": 1,
+        "unit": "one markdown file per session (date heading, role labels, turn text); turns ranked by turn text only",
+        "scoring": "Okapi BM25 over distinct case-folded query terms; idf = ln(1 + (N - n + 0.5) / (n + 0.5)); N, n and avgdl from the ranked documents of one question's haystack",
+        "k1": 1.2,
+        "b": 0.75,
+        "ties": "newer file first, then later in the haystack",
+        "contextFiles": 5
+      }
+    },
+    "lomet": {
+      "name": "lomet",
+      "version": 1,
+      "unit": "one in-memory store per question; one card per non-blank turn, holding the turn text only",
+      "cardOrigin": "user_typed",
+      "cardKind": "fact",
+      "clock": "cards written oldest session first at the session date; recall at the question date or the newest session date, whichever is later; unknown dates count as the oldest",
+      "budgetTokens": 8000,
+      "maxCards": 20,
+      "queryMaxChars": 1000,
+      "sessionRanking": "sessions and turns in the order of their best recalled card; anything not recalled is unranked",
+      "recall": {
+        "version": 1,
+        "weights": {
+          "words": 0.6,
+          "trigram": 0.3,
+          "shortThai": 0.1
+        },
+        "boosts": {
+          "recency": 0.1,
+          "recencyHalfLifeDays": 90,
+          "use": 0.05,
+          "useSaturation": 20,
+          "kind": {
+            "rule": 0.1,
+            "preference": 0.05,
+            "fact": 0,
+            "event": 0
+          }
+        },
+        "charsPerToken": 4,
+        "cardOverheadChars": 48,
+        "defaultBudgetTokens": 1000,
+        "maxBudgetTokens": 8000,
+        "maxQueryChars": 1000,
+        "defaultMaxCards": 20
+      },
+      "searchLimits": {
+        "maxWordTerms": 32,
+        "maxTrigramTerms": 64,
+        "maxShortTerms": 8,
+        "maxCandidates": 200,
+        "shortTermCards": 5000
+      },
+      "searchIndex": "{\"format\":2,\"thai\":\"icu\",\"icu\":\"78.3\"}"
+    },
+    "report": {
+      "comparedMetric": "session.recall@5",
+      "bootstrap": {
+        "resamples": 10000,
+        "seed": 20261126,
+        "confidence": 0.95,
+        "method": "paired percentile: draw n scored questions with replacement (xorshift32 from the seed, restarted per comparison, index = floor(u * n)) and average Lomet minus baseline; the interval is the sorted resample means at floor(B * 0.025) and ceil(B * 0.975) - 1"
+      },
+      "beats": "the mean difference (Lomet minus baseline) is above 0 and so is the interval's lower bound",
+      "order": "question types where the baseline wins first, largest loss first; then ties; then wins"
+    }
+  },
+  "configSha256": "914943f503692b59823736152da1fc0ff4cc4d9c3a843d398392cfc859e01865",
+  "harness": {
+    "bundleSha256": "39ca8d025c0d3f5f0bddeb963debf447a55fa593e05130e09c6fc7c0d6a3399f",
+    "esbuildVersion": "0.28.2"
+  }
+}

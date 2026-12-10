@@ -1,0 +1,41 @@
+{
+  "lockVersion": 1,
+  "name": "thai-dataset",
+  "final": false,
+  "datasetSha256": "2ba33a64ffde96829f24de4a9e527ae979ee452e91023eed6d3a48e12e60a3c1",
+  "files": [
+    {
+      "name": "corpus-a.jsonl",
+      "sha256": "f1d8ada2b09f372009f67ff784c38c0b2e0d5156bf17069eb92f909781855be3",
+      "lines": 88
+    },
+    {
+      "name": "corpus-b.jsonl",
+      "sha256": "40006d99e4219b87fce03c742cc61dfb0c263427adaece9310eaa93336364d56",
+      "lines": 135
+    },
+    {
+      "name": "questions-a.jsonl",
+      "sha256": "093df2c36a26e7385cfd4cd19f08bade3ab3b1d83af676782eb5a3b5f92d7968",
+      "lines": 50
+    },
+    {
+      "name": "questions-b.jsonl",
+      "sha256": "ec01753cdd67cc896b93b84d65c2b9ab1f12aecf226a5a3f85b5607e8909bb7e",
+      "lines": 71
+    }
+  ],
+  "counts": {
+    "questions": 121,
+    "scoredQuestions": 111,
+    "absentQuestions": 10,
+    "facts": 223
+  },
+  "scoring": {
+    "metric": "all-required-recall@5",
+    "k": 5,
+    "definition": "a question is a hit only when every required fact is in the system's top 5; absent questions are scored apart (the system returns nothing)"
+  },
+  "createdAt": "2026-11-27T18:07:45.650Z",
+  "lockSha256": "a75c3eca9758cc7bebe6112fa1150571440f57fe420f37069c5423780e2f1b2c"
+}
