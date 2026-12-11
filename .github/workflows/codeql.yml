@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Code scanning on private repos needs GitHub Advanced Security. Until the repo
-# is public this workflow may report "not enabled"; it is kept so scanning
-# starts the day the repo goes public.
+# Code scanning on private repos needs GitHub Advanced Security. The repo is
+# public, so this workflow runs without it.
 name: codeql
 
 on:

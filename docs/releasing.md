@@ -3,9 +3,9 @@
 # Releasing
 
 How a Lomet release is made, what the release workflow checks, and the
-settings it needs on GitHub and npm. The workflow has not run yet; v0.1.0
-will be its first run (see [First release](#first-release)). Provenance and
-build attestations need a public repository.
+settings it needs on GitHub and npm. The workflow first ran for v0.1.0 (see
+[First release](#first-release)). Provenance and build attestations need a
+public repository.
 
 ## What the workflow does
 
