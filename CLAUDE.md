@@ -16,7 +16,7 @@ AI tools through a stdio MCP server and Claude Code hooks. The same binary
 also ships `lomet check` and `lomet init`. They find stale facts in AI
 instruction files (AGENTS.md, CLAUDE.md, Cursor rules and others) by
 comparing them with the repository. TypeScript, strict, ESM,
-Node.js 22.16 or newer. The npm package name is `@getlomet/lomet` (not published yet).
+Node.js 22.16 or newer. The npm package name is `@getlomet/lomet`.
 License Apache-2.0.
 
 ## Commands

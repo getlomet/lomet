@@ -1,10 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Publishes a release when a version tag (v1.2.3) is pushed: the npm package
 # with provenance, and lomet.mcpb with its SHA-256 file and a build
-# attestation on the GitHub release. Not run yet: provenance and attestations
-# need a public repository. Settings that files cannot hold (the npm
-# environment's reviewers, tag rules, the npm trusted publisher) are listed in
-# docs/releasing.md.
+# attestation on the GitHub release. Provenance and attestations need a public
+# repository. Settings that files cannot hold (the npm environment's reviewers,
+# tag rules, the npm trusted publisher) are listed in docs/releasing.md.
 name: release
 
 on:
